@@ -17,7 +17,7 @@
 	"devDependencies": {
 		"@wordpress/blocks": "^15.16.0",
 		"@wordpress/i18n": "^6.16.0",
-		"@wordpress/scripts": "^31.8.0"
+		"@wordpress/scripts": "^38.0.1"
 	},
 	"dependencies": {
 		"@fullcalendar/core": "^6.1.20",
