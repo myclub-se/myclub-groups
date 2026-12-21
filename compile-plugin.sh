@@ -31,5 +31,19 @@ npm run build
 wp i18n make-json languages --no-purge
 python3 tools/update_translation_files.py
 
-# Create a zip file for the plugin
-zip -r myclub-groups.zip . -x "tools/*" -x ".idea/*" -x "*.git*" -x "node_modules/*" -x "compile-plugin.sh" -x "myclub-groups.scss" -x ".nvmrc" -x ".npmrc"
+# Create a zip file for the plugin. Everything goes under a top-level
+# myclub-groups/ folder: without one, WordPress (7.1.4 and later) installs the
+# plugin in a folder with a random suffix, so an upload never replaces the
+# installed copy and the two copies clash.
+plugin_dir="$(pwd)"
+staging_dir="$(mktemp -d)"
+trap 'rm -rf "$staging_dir"' EXIT
+ln -s "$plugin_dir" "$staging_dir/myclub-groups"
+(
+  cd "$staging_dir"
+  zip -r "$plugin_dir/myclub-groups.zip" myclub-groups \
+    -x "myclub-groups/tools/*" -x "myclub-groups/.idea/*" -x "*.git*" \
+    -x "myclub-groups/node_modules/*" -x "myclub-groups/compile-plugin.sh" \
+    -x "myclub-groups/myclub-groups.scss" -x "myclub-groups/.nvmrc" \
+    -x "myclub-groups/.npmrc" -x "myclub-groups/myclub-groups.zip"
+)
