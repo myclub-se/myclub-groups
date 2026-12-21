@@ -11,12 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Slack Notify Start
-        uses: slackapi/slack-github-action@v1.25.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
-          channel-id: 'C07E4QNM3T7'
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
           # For posting a rich message using Block Kit
           payload: |
             {
+              "channel": "C07E4QNM3T7",
               "blocks": [
                 {
                   "type": "section",
@@ -27,8 +29,6 @@ jobs:
                 }
               ]
             }
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
 
   build:
     name: Build and deploy
@@ -36,10 +36,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '7.4'
           tools: composer, cs2pr
@@ -50,7 +50,7 @@ jobs:
           sudo apt install -y subversion
 
       - name: WordPress Plugin Deploy
-        uses: 10up/action-wordpress-plugin-deploy@stable
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         env:
           ASSETS_DIR: 'assets'
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
@@ -64,12 +64,14 @@ jobs:
     if: always()
     steps:
       - name: Notify on result
-        uses: slackapi/slack-github-action@v1.25.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
-          channel-id: 'C07E4QNM3T7'
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
           # Construct the payload dynamically based on the result of the 'build' job
           payload: |
             {
+              "channel": "C07E4QNM3T7",
               "attachments": [
                 {
                   "color": "${{ needs.build.result == 'success' && 'good' || 'danger' }}",
@@ -83,5 +85,3 @@ jobs:
                 }
               ]
             }
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
