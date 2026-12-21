@@ -25,5 +25,11 @@
 		"@fullcalendar/list": "^6.1.22",
 		"@fullcalendar/timegrid": "^6.1.22",
 		"@wordpress/server-side-render": "^7.4.1"
+	},
+	"overrides": {
+		"markdownlint-cli": "^0.50.1",
+		"css-what": "^8.1.0",
+		"glob": "^14.0.6",
+		"katex": "^0.18.2"
 	}
 }
