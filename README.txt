@@ -3,7 +3,7 @@ Contributors: myclubse
 Donate link: https://www.myclub.se
 Tags: groups, members, administration
 Requires at least: 6.4
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 2.10.0
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -95,6 +95,7 @@ For unsupported cache systems, please contact us to request integration.
 == Changelog ==
 = 2.10.0 =
 * Updated dependencies.
+* Checked plugin for WordPress 7.2 compatibility.
 
 = 2.9.1 =
 * Fixed a critical error on all pages, including the admin, after updating to 2.9.0. The new news author service couldn't be found when the plugin was loaded.

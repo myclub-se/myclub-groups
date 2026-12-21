@@ -6,7 +6,7 @@ Plugin URI: https://github.com/myclub-se/myclub-groups
 Description: Retrieves group information from the MyClub member administration platform. Generates pages for groups defined in the MyClub platform.
 Version: 2.10.0
 Requires at least: 6.4
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
 Author: MyClub AB
 Author URI: https://www.myclub.se
