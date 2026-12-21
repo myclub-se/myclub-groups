@@ -15,15 +15,25 @@
 		"plugin-zip": "wp-scripts plugin-zip --webpack-src-dir=blocks/src/ --output-path=blocks/build/"
 	},
 	"devDependencies": {
-		"@wordpress/blocks": "^15.16.0",
-		"@wordpress/i18n": "^6.16.0",
-		"@wordpress/scripts": "^31.8.0"
+		"@wordpress/blocks": "^17.4.1",
+		"@wordpress/i18n": "^7.4.1",
+		"@wordpress/scripts": "^38.0.1"
 	},
 	"dependencies": {
-		"@fullcalendar/core": "^6.1.20",
-		"@fullcalendar/daygrid": "^6.1.20",
-		"@fullcalendar/list": "^6.1.20",
-		"@fullcalendar/timegrid": "^6.1.20",
-		"@wordpress/server-side-render": "^6.19.0"
+		"@fullcalendar/core": "^6.1.22",
+		"@fullcalendar/daygrid": "^6.1.22",
+		"@fullcalendar/list": "^6.1.22",
+		"@fullcalendar/timegrid": "^6.1.22",
+		"@wordpress/server-side-render": "^7.4.1"
+	},
+	"overrides": {
+		"markdownlint-cli": "^0.50.1",
+		"css-what": "^8.1.0",
+		"glob": "^14.0.6",
+		"katex": "^0.18.2"
+	},
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+		"npm": ">=10.9.0"
 	}
 }

@@ -1,12 +1,28 @@
 #!/bin/bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+# Use the Node.js version from .nvmrc (installs it with nvm if it is missing)
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+  echo "nvm is required: https://github.com/nvm-sh/nvm" >&2
+  exit 1
+fi
+# shellcheck source=/dev/null
+. "$NVM_DIR/nvm.sh"
+nvm install
+nvm use
+echo "Using Node $(node -v) and npm $(npm -v)"
 
 # Remove previous compiled information
-rm languages/*.json
-rm myclub-groups.zip
+rm -f languages/*.json
+rm -f myclub-groups.zip
 rm -fR blocks/build
 
-# Install all node.js dependencies
-npm install
+# Install the node.js dependencies exactly as locked in package-lock.json
+# (.npmrc has engine-strict, so this fails on an unsupported Node/npm version)
+npm ci
 
 # Build Gutenberg blocks
 npm run build
@@ -16,4 +32,4 @@ wp i18n make-json languages --no-purge
 python3 tools/update_translation_files.py
 
 # Create a zip file for the plugin
-zip -r myclub-groups.zip . -x "tools/*" -x ".idea/*" -x "*.git*" -x "node_modules/*" -x "compile-plugin.sh" -x "myclub-groups.scss"
+zip -r myclub-groups.zip . -x "tools/*" -x ".idea/*" -x "*.git*" -x "node_modules/*" -x "compile-plugin.sh" -x "myclub-groups.scss" -x ".nvmrc" -x ".npmrc"

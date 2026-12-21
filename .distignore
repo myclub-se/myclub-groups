@@ -8,3 +8,5 @@ compile-plugin.sh
 tools
 myclub-groups.scss
 .superpowers
+.nvmrc
+.npmrc
